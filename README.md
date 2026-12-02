@@ -1,4 +1,4 @@
-![Victory ⇄ Mandy](assets/dusk-header.png)
+![Victory to Mandy: GTA VI saves between Victory and Mandy, works both ways](docs/images/banner.png)
 
 # Victory to Mandy: move GTA 6 saves between Victory and Mandy (works both ways)
 
