@@ -1,0 +1,5 @@
+# build output
+/target
+
+# your own saves and results never go into git
+*.zip

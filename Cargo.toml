@@ -1,0 +1,38 @@
+[package]
+name = "gta6-victory-to-mandy"
+version = "1.0.0"
+edition = "2024"
+description = "Move GTA VI saves between the two PC emulators Victory and Mandy (Leonida launcher), both ways."
+license = "MIT"
+repository = "https://github.com/Noamb15/gta6-victory-to-mandy"
+authors = ["Noamb15"]
+
+[lib]
+name = "victory_to_mandy"
+path = "src/lib.rs"
+
+[dependencies]
+chrono = { version = "0.4.45", default-features = false, features = ["clock"] }
+eframe = { version = "0.37.0", default-features = false, features = ["default_fonts", "glow", "system_fonts"] }
+flate2 = "1.1.11"
+png = "0.18.1"
+rfd = "0.18.0"
+raw-window-handle = "0.6.2"
+serde_json = { version = "1.0.154", features = ["preserve_order"] }
+zip = { version = "9.9.0", default-features = false, features = ["deflate"] }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Graphics_Gdi", "Win32_System_Console", "Win32_UI_WindowsAndMessaging"] }
+
+[[bin]]
+name = "Victory-to-Mandy"
+path = "src/bin/app.rs"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
+
+[build-dependencies]
+embed-resource = "3.0.12"
